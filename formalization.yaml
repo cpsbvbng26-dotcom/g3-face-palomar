@@ -125,30 +125,29 @@ related_formalizations:
 
 status:
   scope: >-
-    Eight compared theorems (comparator.json theorem_names), all
+    Nine compared theorems (comparator.json theorem_names), all
     in the TrinityFace namespace of Challenge.lean, with the
-    fourteen Challenge definitions also compared
-    (comparator.json definition_names): TrinityFace.D_all_eq,
-    TrinityFace.Phi_all_eq, TrinityFace.D_cond_eq,
-    TrinityFace.Phi_cond_eq, TrinityFace.Phi_cond_eq_Phi_all
+    fourteen Challenge definitions and the seven imported
+    GoldenWindowProof definitions (phi, X, L, R, T, survivorS,
+    window) also compared (comparator.json definition_names,
+    21 in total): TrinityFace.D_all_eq,
+    TrinityFace.Φ_all_eq, TrinityFace.D_cond_eq,
+    TrinityFace.Φ_cond_eq, TrinityFace.Φ_cond_eq_Φ_all
     (item (1), including the conditional form of the manuscript's
     Setting), TrinityFace.Q_eq_empty_of_lt_half (item (2)),
-    TrinityFace.Q_eq_four (item (3)) and
-    TrinityFace.square_subset_Q (item (5)). Item (4), the
-    projection identity, is excluded: it is present in the proof
-    library only as the statement
-    TrinityFaceProof.projection_statement, and neither the
-    Challenge/Solution surface nor the compared theorems mention
-    it. The Solution delegates to TrinityFaceProof/Basic.lean and
-    TrinityFaceProof/Main.lean; Solution.lean does not import
+    TrinityFace.Q_eq_four (item (3)),
+    TrinityFace.projection_eq_survivorS (item (4)) and
+    TrinityFace.square_subset_Q (item (5)). The Solution
+    delegates to TrinityFaceProof/Basic.lean,
+    TrinityFaceProof/Main.lean and
     TrinityFaceProof/Projection.lean. The package builds locally
     (2026-12-22, Lean/Mathlib v4.35.0-rc2): lake build of
-    Challenge and Solution succeeded (8,937 jobs) and Solution is
-    sorry-free; the only sorries are the eight deliberate ones in
-    Challenge.lean. A direct #print axioms run on the eight
+    Challenge and Solution succeeded (8,939 jobs) and Solution is
+    sorry-free; the only sorries are the nine deliberate ones in
+    Challenge.lean. A direct #print axioms run on the nine
     TrinityFace surface theorems was completed on 2026-12-22 in
     the g3-face-palomar repository (lake env lean
-    AxiomCheck.lean, exit status 0): every one of the eight
+    AxiomCheck.lean, exit status 0): every one of the nine
     depends only on the three standard axioms propext,
     Classical.choice and Quot.sound; the recorded output is
     AxiomCheck.output.txt in that repository. Palomar's own
@@ -161,27 +160,27 @@ status:
     - "Classical.choice"
     - "Quot.sound"
   main_results:
-    - declaration: "TrinityFace.Phi_all_eq"
+    - declaration: "TrinityFace.Φ_all_eq"
       file: "Challenge.lean"
       sorry_count: 0
       note: >-
         Item (1): the operator built from all three players'
         incentive constraints (three conditions on the
-        continuation point) equals Phi, the operator built from
+        continuation point) equals Φ, the operator built from
         player 1's constraint alone. Proved in the library as
-        TrinityFaceProof.Phi_all_eq via TrinityFaceProof.D_all_eq
+        TrinityFaceProof.Φ_all_eq via TrinityFaceProof.D_all_eq
         (also compared).
-    - declaration: "TrinityFace.Phi_cond_eq"
+    - declaration: "TrinityFace.Φ_cond_eq"
       file: "Challenge.lean"
       sorry_count: 0
       note: >-
         Item (1), conditional form: the operator of the
         manuscript's Setting, where under a profile a the
         constraint phi_i(y) >= epsilon is imposed only on players
-        i with a_i = 1 (cooperators), equals Phi. Proved in the
-        library as TrinityFaceProof.Phi_cond_eq by the sandwich
-        Phi_all subset Phi_cond subset Phi together with
-        Phi_all = Phi; TrinityFace.Phi_cond_eq_Phi_all and
+        i with a_i = 1 (cooperators), equals Φ. Proved in the
+        library as TrinityFaceProof.Φ_cond_eq by the sandwich
+        Φ_all subset Φ_cond subset Φ together with
+        Φ_all = Φ; TrinityFace.Φ_cond_eq_Φ_all and
         TrinityFace.D_cond_eq are also compared.
     - declaration: "TrinityFace.Q_eq_empty_of_lt_half"
       file: "Challenge.lean"
@@ -251,7 +250,7 @@ automation:
         collation of the operator's definition against the source
         manuscript's Setting (golden-window-resolution.tex lines
         388-411 and 755, 2026-12-22), which fixed the conditional
-        form formalised as D_cond / Phi_cond in item (1).
+        form formalised as D_cond / Φ_cond in item (1).
     - method: "manual"
       role: >-
         The author stated the results, chose the formalisation
@@ -301,7 +300,7 @@ fidelity:
     this Lean entry. (6) The operator's definition was matched to
     the source manuscript's Setting form: the manuscript imposes
     phi_i(y) >= epsilon only on cooperating players i, and that
-    conditional form is formalised here as D_cond / Phi_cond and
+    conditional form is formalised here as D_cond / Φ_cond and
     proved equal to the player-1-only form (item (1)); the
     expectation E of the manuscript belongs to the public
     randomisation device and drops out for the pure-strategy,
