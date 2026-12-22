@@ -1,0 +1,30 @@
+{
+ "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+ "@type": "SoftwareSourceCode",
+ "name": "Pure-strategy payoffs on the face x1 = 1 of the game G3: Lean formalisation (Palomar Registry submission)",
+ "description": "Lean 4 formalisation of five results on the pure-strategy set Q(delta) on the face x1 = 1 of the three-player game G3, defined as the greatest fixed point of the self-generation operator. The game-theoretic characterisation of the equilibrium payoff set as this greatest fixed point is not proved here. Not yet registered with the Palomar Registry; a registration records a proof replay, not a peer review.",
+ "author": [
+  {
+   "@type": "Person",
+   "@id": "https://orcid.org/0009-0000-1406-0547",
+   "givenName": "Takuya",
+   "familyName": "Nemoto"
+  }
+ ],
+ "codeRepository": "https://github.com/cpsbvbng26-dotcom/g3-face-palomar",
+ "license": "https://spdx.org/licenses/MIT.html",
+ "programmingLanguage": "Lean 4",
+ "runtimePlatform": "Lean 4 (leanprover/lean4:v4.35.0-rc2) with Mathlib v4.35.0-rc2",
+ "softwareRequirements": [
+  "Mathlib v4.35.0-rc2",
+  "golden-window-palomar at commit 345abc66773174983003db7726556238573c60a4"
+ ],
+ "referencePublication": "https://doi.org/10.6084/m9.figshare.35050300",
+ "keywords": [
+  "Lean 4",
+  "Mathlib",
+  "repeated games",
+  "self-generation",
+  "beta-transformation with a hole"
+ ]
+}
