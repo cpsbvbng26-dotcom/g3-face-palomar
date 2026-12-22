@@ -1,15 +1,15 @@
 module
 
-public import Solution
+public import G3Face.Solution
 
 /-!
 # Axiom check for the Palomar bundle (Solution surface)
 
-`#print axioms` for the nine compared theorems of `Solution.lean`
+`#print axioms` for the nine compared theorems of `G3Face/Solution.lean`
 (the `TrinityFace` namespace). Expected: each theorem depends only
 on the three standard axioms `propext`, `Classical.choice` and
 `Quot.sound`. Run with `lake env lean AxiomCheck.lean` after
-`lake build Challenge Solution`. This file is not a build target.
+`lake build G3Face.Challenge G3Face.Solution`. This file is not a build target.
 -/
 
 #print axioms TrinityFace.D_all_eq

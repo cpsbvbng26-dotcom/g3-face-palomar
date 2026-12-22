@@ -4,7 +4,12 @@
 # submission standard (PalomarRegistry/PalomarPolicy CONTRIBUTING.md,
 # section 3) and the upstream mathlib-initiative formalization.yaml
 # v0.4 format, following the layout of the existing entry
-# PALOMAR-2026-12-19-000318.  NOT yet submitted.  Registration form
+# PALOMAR-2026-12-19-000318.  A first submission was made on
+# 2026-12-22 and failed Palomar's mechanical verification because
+# the top-level module name Challenge collided with a module of
+# the same name in the palomar-golden-window dependency; the
+# surface modules were renamed to G3Face.Challenge and
+# G3Face.Solution and a new submission follows.  Registration form
 # (new registration vs new version of the existing entry) is
 # analysed in trinity-paper4-palomar-packaging-2026-12-22.md: the
 # published Palomar rules assign a new identifier to a new
@@ -126,7 +131,7 @@ related_formalizations:
 status:
   scope: >-
     Nine compared theorems (comparator.json theorem_names), all
-    in the TrinityFace namespace of Challenge.lean, with the
+    in the TrinityFace namespace of G3Face/Challenge.lean, with the
     fourteen Challenge definitions and the seven imported
     GoldenWindowProof definitions (phi, X, L, R, T, survivorS,
     window) also compared (comparator.json definition_names,
@@ -137,22 +142,26 @@ status:
     Setting), TrinityFace.Q_eq_empty_of_lt_half (item (2)),
     TrinityFace.Q_eq_four (item (3)),
     TrinityFace.projection_eq_survivorS (item (4)) and
-    TrinityFace.square_subset_Q (item (5)). The Solution
-    delegates to TrinityFaceProof/Basic.lean,
+    TrinityFace.square_subset_Q (item (5)). The G3Face.Solution
+    module delegates to TrinityFaceProof/Basic.lean,
     TrinityFaceProof/Main.lean and
     TrinityFaceProof/Projection.lean. The package builds locally
     (2026-12-22, Lean/Mathlib v4.35.0-rc2): lake build of
-    Challenge and Solution succeeded (8,939 jobs) and Solution is
-    sorry-free; the only sorries are the nine deliberate ones in
-    Challenge.lean. A direct #print axioms run on the nine
+    G3Face.Challenge and G3Face.Solution succeeded (8,940 jobs) and
+    G3Face.Solution is sorry-free; the only sorries are the nine
+    deliberate ones in G3Face/Challenge.lean. A direct #print axioms run on the nine
     TrinityFace surface theorems was completed on 2026-12-22 in
     the g3-face-palomar repository (lake env lean
     AxiomCheck.lean, exit status 0): every one of the nine
     depends only on the three standard axioms propext,
     Classical.choice and Quot.sound; the recorded output is
-    AxiomCheck.output.txt in that repository. Palomar's own
-    Comparator run has not taken place. Counts below exclude
-    the deliberate sorries in Challenge.lean.
+    AxiomCheck.output.txt in that repository. A local Comparator
+    run over the renamed G3Face.Challenge / G3Face.Solution
+    surface passed on 2026-12-22 ("Your solution is okay!");
+    Palomar's own Comparator run on the first submission failed
+    at the module-name collision described in the header, before
+    any comparison took place. Counts below exclude
+    the deliberate sorries in G3Face/Challenge.lean.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -161,7 +170,7 @@ status:
     - "Quot.sound"
   main_results:
     - declaration: "TrinityFace.Φ_all_eq"
-      file: "Challenge.lean"
+      file: "G3Face/Challenge.lean"
       sorry_count: 0
       note: >-
         Item (1): the operator built from all three players'
@@ -171,7 +180,7 @@ status:
         TrinityFaceProof.Φ_all_eq via TrinityFaceProof.D_all_eq
         (also compared).
     - declaration: "TrinityFace.Φ_cond_eq"
-      file: "Challenge.lean"
+      file: "G3Face/Challenge.lean"
       sorry_count: 0
       note: >-
         Item (1), conditional form: the operator of the
@@ -183,14 +192,14 @@ status:
         Φ_all = Φ; TrinityFace.Φ_cond_eq_Φ_all and
         TrinityFace.D_cond_eq are also compared.
     - declaration: "TrinityFace.Q_eq_empty_of_lt_half"
-      file: "Challenge.lean"
+      file: "G3Face/Challenge.lean"
       sorry_count: 0
       note: >-
         Item (2): for 0 < delta < 1/2, Q(delta) is empty, since
         D cap [0,1]^2 is empty (1/delta > 2) and Q is a fixed
         point of Phi.
     - declaration: "TrinityFace.Q_eq_four"
-      file: "Challenge.lean"
+      file: "G3Face/Challenge.lean"
       sorry_count: 0
       note: >-
         Item (3): for 1/2 <= delta < 1/phi, Q(delta) is the
@@ -199,7 +208,7 @@ status:
         coordinate u vanishes, because X(delta) < 1 forces the
         digit b = 2 - a2 - a3 to be 0 at every iteration.
     - declaration: "TrinityFace.square_subset_Q"
-      file: "Challenge.lean"
+      file: "G3Face/Challenge.lean"
       sorry_count: 0
       note: >-
         Item (5): for 3/4 <= delta < 1, the square
@@ -210,7 +219,7 @@ status:
         stated, since measurability of Q does not follow from the
         gfp definition.
     - declaration: "TrinityFace.projection_eq_survivorS"
-      file: "Challenge.lean"
+      file: "G3Face/Challenge.lean"
       sorry_count: 0
       note: >-
         Item (4): for delta in the golden window
@@ -239,7 +248,7 @@ automation:
       role: >-
         Wrote the TrinityFaceProof formalisation (foundation and
         items (1), (2), (3), (4), (5)) and this submission package
-        (Challenge/Solution surface, comparator configuration,
+        (G3Face.Challenge/G3Face.Solution surface, comparator configuration,
         this metadata) under the author's direction.
     - method: "agent"
       models: ["Claude (Anthropic); exact model not recorded"]
@@ -335,71 +344,71 @@ alignment:
   statements:
     - source: "Paper 4, step 0, item (1) at the level of the admissible sets (the all-players admissible set equals the player-1 admissible set intersected with the unit square)"
       lean: "TrinityFace.D_all_eq"
-      module: "Challenge.lean"
+      module: "G3Face.Challenge"
       status: "proved"
       note: >-
-        Proved in Solution.lean by delegation to
+        Proved in G3Face/Solution.lean by delegation to
         TrinityFaceProof.D_all_eq.
     - source: "Paper 4, step 0, item (1) (Lemma 1: the all-players operator equals the player-1 operator), with the Setting of the golden-window paper (Figshare DOI 10.6084/m9.figshare.35050300)"
       lean: "TrinityFace.Φ_all_eq"
-      module: "Challenge.lean"
+      module: "G3Face.Challenge"
       status: "proved"
       note: >-
-        Proved in Solution.lean by delegation to
+        Proved in G3Face/Solution.lean by delegation to
         TrinityFaceProof.Φ_all_eq (via TrinityFaceProof.D_all_eq);
         TrinityFace.D_all_eq is also a compared theorem.
     - source: "Paper 4, step 0, item (1) in the manuscript's conditional form (Setting, lines 388-411 and 755 of the manuscript, collated verbatim by Claude Code 2026-12-22), at the level of the admissible sets"
       lean: "TrinityFace.D_cond_eq"
-      module: "Challenge.lean"
+      module: "G3Face.Challenge"
       status: "proved"
       note: >-
-        Proved in Solution.lean by delegation to
+        Proved in G3Face/Solution.lean by delegation to
         TrinityFaceProof.D_cond_eq.
     - source: "Paper 4, step 0, item (1) in the manuscript's conditional form (Setting, lines 388-411 and 755 of the manuscript, collated verbatim by Claude Code 2026-12-22)"
       lean: "TrinityFace.Φ_cond_eq"
-      module: "Challenge.lean"
+      module: "G3Face.Challenge"
       status: "proved"
       note: >-
-        Proved in Solution.lean by delegation to
+        Proved in G3Face/Solution.lean by delegation to
         TrinityFaceProof.Φ_cond_eq; TrinityFace.Φ_cond_eq_Φ_all
         and TrinityFace.D_cond_eq are also compared theorems.
     - source: "Paper 4, step 0, item (1): the conditional-form operator of the manuscript's Setting equals the all-players operator (all three operator forms coincide)"
       lean: "TrinityFace.Φ_cond_eq_Φ_all"
-      module: "Challenge.lean"
+      module: "G3Face.Challenge"
       status: "proved"
       note: >-
-        Proved in Solution.lean by delegation to
+        Proved in G3Face/Solution.lean by delegation to
         TrinityFaceProof.Φ_cond_eq_Φ_all.
     - source: "Paper 4, step 0, item (2) (delta < 1/2 implies Q is empty)"
       lean: "TrinityFace.Q_eq_empty_of_lt_half"
-      module: "Challenge.lean"
+      module: "G3Face.Challenge"
       status: "proved"
       note: >-
-        Proved in Solution.lean by delegation to
+        Proved in G3Face/Solution.lean by delegation to
         TrinityFaceProof.Q_eq_empty_of_lt_half.
     - source: "Paper 4, step 0, item (3) (the four-point set for 1/2 <= delta < 1/phi)"
       lean: "TrinityFace.Q_eq_four"
-      module: "Challenge.lean"
+      module: "G3Face.Challenge"
       status: "proved"
       note: >-
-        Proved in Solution.lean by delegation to
+        Proved in G3Face/Solution.lean by delegation to
         TrinityFaceProof.Q_eq_four. The bound is stated with
         Real.goldenRatio; the library form uses
         GoldenWindowProof.phi, an abbrev for Real.goldenRatio.
     - source: "Paper 4, area theorem for delta >= 3/4 (positive area), inclusion form"
       lean: "TrinityFace.square_subset_Q"
-      module: "Challenge.lean"
+      module: "G3Face.Challenge"
       status: "proved"
       note: >-
-        Proved in Solution.lean by delegation to
+        Proved in G3Face/Solution.lean by delegation to
         TrinityFaceProof.square_subset_Q. Inclusion only; no
         volume statement for Q.
     - source: "Paper 4, step 0, item (4) (projection identity u '' (Q cap D) = survivorS in the golden window)"
       lean: "TrinityFace.projection_eq_survivorS"
-      module: "Challenge.lean"
+      module: "G3Face.Challenge"
       status: "proved"
       note: >-
-        Proved in Solution.lean by delegation to
+        Proved in G3Face/Solution.lean by delegation to
         TrinityFaceProof.projection_proof
         (TrinityFaceProof/Projection.lean). survivorS and the
         window are GoldenWindowProof definitions imported from

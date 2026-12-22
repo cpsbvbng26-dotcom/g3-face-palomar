@@ -1,7 +1,12 @@
 # Trinity-Infinity paper 4: the pure-strategy set on the face x₁ = 1 — Lean formalisation bundle (1)(2)(3)(4)(5)
 
 Palomar Registry submission project (new registration, prepared
-2026-12-22; not yet submitted) for five results of Takuya Nemoto's
+2026-12-22; a first submission on 2026-12-22 failed Palomar's
+mechanical verification because the top-level module name
+Challenge collided with a module of the same name in the
+palomar-golden-window dependency, and the surface modules were
+renamed to G3Face.Challenge and G3Face.Solution for a new
+submission) for five results of Takuya Nemoto's
 Trinity-Infinity paper 4, about the pure-strategy set `Q(δ)` on the
 face `x₁ = 1` of the three-player game `G3` of the Trinity-Infinity
 Series II paper (Figshare DOI 10.6084/m9.figshare.35050300, a
@@ -35,11 +40,12 @@ automation disclosure and fidelity divergences.
 
 ## Layout
 
-- `Challenge.lean` — the auditable statement surface (the
-  `TrinityFace` definitions and the nine bundle theorems with
-  deliberate `sorry`s).
-- `Solution.lean` — the same declarations, proved by delegation to
-  the proof library along `rfl` transport lemmas.
+- `G3Face/Challenge.lean` (module `G3Face.Challenge`) — the
+  auditable statement surface (the `TrinityFace` definitions and
+  the nine bundle theorems with deliberate `sorry`s).
+- `G3Face/Solution.lean` (module `G3Face.Solution`) — the same
+  declarations, proved by delegation to the proof library along
+  `rfl` transport lemmas.
 - `TrinityFaceProof/Basic.lean`, `TrinityFaceProof/Main.lean`,
   `TrinityFaceProof/Projection.lean` — the proof library
   (foundation and items (2), (5); items (1), (3); item (4)).
@@ -62,13 +68,15 @@ automation disclosure and fidelity divergences.
 
 ```sh
 lake exe cache get
-lake build Challenge Solution
+lake build G3Face.Challenge G3Face.Solution
 lake comparator
 ```
 
-`lake build Challenge Solution` builds the library, Challenge
-(with its nine deliberate `sorry` warnings) and Solution.
-`lake comparator` judges Solution against Challenge in a sandbox:
+`lake build G3Face.Challenge G3Face.Solution` builds the library,
+`G3Face.Challenge` (with its nine deliberate `sorry` warnings) and
+`G3Face.Solution`.
+`lake comparator` judges `G3Face.Solution` against
+`G3Face.Challenge` in a sandbox:
 same statements and definitions, no axioms beyond the three
 standard ones, kernel replay.
 
@@ -79,55 +87,27 @@ Dependencies are resolved through the `[[require]]` in
 
 ## What has and has not been checked
 
-Checked by CI (`.github/workflows/build.yml`) on every push and pull
-request: `lake build` of the library, Challenge and Solution; that the
-only `sorry`s in code are the deliberate ones in `Challenge.lean`, one
-per compared theorem of `comparator.json`; and that `#print axioms`
-(`AxiomCheck.lean`) shows each compared theorem of Solution depending
-on the permitted axioms of `comparator.json` only (`propext`,
-`Classical.choice`, `Quot.sound`).
-
-Not run in CI: `lake comparator`, the Palomar judge, which needs its
-own sandbox. The language model that prepared the bundle reported on
-2026-12-22 that it passed; that run is not recorded in this
-repository.
-
-Verified by Lean, from the stated definitions: the nine compared
-theorems listed in `comparator.json`. Not verified here: the
-characterisation of the subgame-perfect equilibrium payoff set as the
-greatest fixed point `Q` (it is a definition here); the golden-window
-payoff set `T_δ` itself; any statement about `volume (Q δ)`, so item
-(5) is an inclusion only and the area results of paper 4 are not
-formalised; and the survivor-set results of the existing entry, which
-this bundle imports but does not re-prove.
-
-Registration status: not yet registered. A Palomar registration
-records a proof replay; it is not a peer review, and no human expert
-has reviewed the statements or the proofs.
+<!-- PLACEHOLDER: to be written by Claude Code, as in
+     golden-window-palomar (2026-12-21). -->
 
 ## Language models
 
-The formalisation, the Challenge/Solution surface, `comparator.json`,
-`formalization.yaml` and the rest of this README were made with the
-language model Muse (Meta), as recorded under `automation` in
-`formalization.yaml`. Claude Code (Anthropic) added the CI and its two
-check scripts, `CITATION.cff`, `codemeta.json`, `LICENSE`, the
-community files, and the two sections above on 2026-12-22. No language
-model is an author.
+<!-- PLACEHOLDER: to be written by Claude Code, as in
+     golden-window-palomar (2026-12-21).  The automation
+     disclosure in formalization.yaml is the interim record. -->
 
 ## Repository apparatus
 
-- `.github/workflows/build.yml`, `.github/no_sorry.py`,
-  `.github/axioms.py` — the CI described above.
-- `CITATION.cff`, `codemeta.json` — citation metadata.
-- `SECURITY.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md`, `CONTRIBUTING.md`,
-  `.github/pull_request_template.md` — the community files, copies of
-  the canonical files kept in
-  [cpsbvbng26-dotcom](https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom).
+<!-- PLACEHOLDER: CI (lake build plus the
+     no-sorry-outside-G3Face/Challenge.lean check), CITATION.cff,
+     codemeta.json and the canonical file
+     set (SECURITY.md, code of conduct, etc.) are to be added by
+     Claude Code, as in golden-window-palomar (2026-12-21). -->
 
 ## Licence
 
-MIT. See `LICENSE` at the repository root. Grounds: the author's standing rule
+MIT. See `LICENSE` at the repository root (to be placed with the
+repository apparatus above). Grounds: the author's standing rule
 (decision 7) that implementations are MIT and prose is CC BY 4.0 —
 the Lean code here is an implementation; and the
 golden-window-palomar submission repository is likewise MIT, by
