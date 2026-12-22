@@ -334,22 +334,43 @@ review:
 alignment:
   namespace: "TrinityFace"
   statements:
+    - source: "Paper 4, step 0, item (1) at the level of the admissible sets (the all-players admissible set equals the player-1 admissible set intersected with the unit square)"
+      lean: "TrinityFace.D_all_eq"
+      module: "Challenge.lean"
+      status: "proved"
+      note: >-
+        Proved in Solution.lean by delegation to
+        TrinityFaceProof.D_all_eq.
     - source: "Paper 4, step 0, item (1) (Lemma 1: the all-players operator equals the player-1 operator), with the Setting of the golden-window paper (Figshare DOI 10.6084/m9.figshare.35050300)"
-      lean: "TrinityFace.Phi_all_eq"
+      lean: "TrinityFace.Φ_all_eq"
       module: "Challenge.lean"
       status: "proved"
       note: >-
         Proved in Solution.lean by delegation to
-        TrinityFaceProof.Phi_all_eq (via TrinityFaceProof.D_all_eq);
+        TrinityFaceProof.Φ_all_eq (via TrinityFaceProof.D_all_eq);
         TrinityFace.D_all_eq is also a compared theorem.
-    - source: "Paper 4, step 0, item (1) in the manuscript's conditional form (Setting, lines 388-411 and 755 of the manuscript, collated verbatim by Claude Code 2026-12-22)"
-      lean: "TrinityFace.Phi_cond_eq"
+    - source: "Paper 4, step 0, item (1) in the manuscript's conditional form (Setting, lines 388-411 and 755 of the manuscript, collated verbatim by Claude Code 2026-12-22), at the level of the admissible sets"
+      lean: "TrinityFace.D_cond_eq"
       module: "Challenge.lean"
       status: "proved"
       note: >-
         Proved in Solution.lean by delegation to
-        TrinityFaceProof.Phi_cond_eq; TrinityFace.Phi_cond_eq_Phi_all
+        TrinityFaceProof.D_cond_eq.
+    - source: "Paper 4, step 0, item (1) in the manuscript's conditional form (Setting, lines 388-411 and 755 of the manuscript, collated verbatim by Claude Code 2026-12-22)"
+      lean: "TrinityFace.Φ_cond_eq"
+      module: "Challenge.lean"
+      status: "proved"
+      note: >-
+        Proved in Solution.lean by delegation to
+        TrinityFaceProof.Φ_cond_eq; TrinityFace.Φ_cond_eq_Φ_all
         and TrinityFace.D_cond_eq are also compared theorems.
+    - source: "Paper 4, step 0, item (1): the conditional-form operator of the manuscript's Setting equals the all-players operator (all three operator forms coincide)"
+      lean: "TrinityFace.Φ_cond_eq_Φ_all"
+      module: "Challenge.lean"
+      status: "proved"
+      note: >-
+        Proved in Solution.lean by delegation to
+        TrinityFaceProof.Φ_cond_eq_Φ_all.
     - source: "Paper 4, step 0, item (2) (delta < 1/2 implies Q is empty)"
       lean: "TrinityFace.Q_eq_empty_of_lt_half"
       module: "Challenge.lean"
