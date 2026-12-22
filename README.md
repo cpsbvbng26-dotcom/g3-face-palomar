@@ -27,8 +27,9 @@ incentive constraint alone. The bundle proves:
 - (4) the projection identity `u '' (Q(δ) ∩ D) = survivorS δ` in
   the golden window `1/φ < δ < 2/3`, where `survivorS` is the
   survivor set of the existing Palomar entry
-  PALOMAR-2026-12-19-000318, imported from that entry's repository
-  at a pinned commit (see below), not redefined here;
+  PALOMAR-2026-12-19-000318, vendored byte-identically from that
+  entry's repository at a pinned commit (see below), not
+  redefined here;
 - (5) `[1/(2δ), 1]² ⊆ Q(δ)` for `3/4 ≤ δ < 1` (inclusion only;
   no statement about `volume (Q δ)` is made).
 
@@ -50,11 +51,19 @@ automation disclosure and fidelity divergences.
   `TrinityFaceProof/Projection.lean` — the proof library
   (foundation and items (2), (5); items (1), (3); item (4)).
 - The `GoldenWindowProof` library of the existing Palomar entry
-  PALOMAR-2026-12-19-000318 (`golden-window-palomar`) is a pinned
-  dependency (`[[require]]` in `lakefile.toml`, commit
-  `345abc66773174983003db7726556238573c60a4`, recorded in
-  `lake-manifest.json`); its `survivorS`, `φ`, `X`, `L`, `R`, `T`
-  and `window` definitions are imported, not copied or redefined.
+  PALOMAR-2026-12-19-000318 (`golden-window-palomar`) is vendored
+  in this repository (`GoldenWindowProof.lean` and
+  `GoldenWindowProof/Basic.lean`), byte-identical to the pinned
+  commit `345abc66773174983003db7726556238573c60a4` of that
+  repository; its `survivorS`, `φ`, `X`, `L`, `R`, `T` and `window`
+  definitions are used as they stand, not redefined. It was
+  originally a `[[require]]` dependency; the second submission
+  (2026-12-22, commit `c7be5c308d7c2807cecd3b3d4264786ca9c49456`)
+  failed Palomar's mechanical verification because the canonical
+  Challenge environment's search path contains only the
+  Mathlib-family packages, not repository dependencies, so the
+  import could not be resolved there. The vendoring is the
+  correction.
 - `comparator.json` — Comparator configuration: the nine bundle
   theorems, the fourteen Challenge definitions and the seven
   imported `GoldenWindowProof` definitions the item (4) statement
