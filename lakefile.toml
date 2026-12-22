@@ -1,0 +1,24 @@
+name = "g3-face-palomar"
+version = "0.1.0"
+defaultTargets = ["TrinityFaceProof", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0-rc2"
+
+[[require]]
+name = "palomar-golden-window"
+git = "https://github.com/cpsbvbng26-dotcom/golden-window-palomar.git"
+rev = "345abc66773174983003db7726556238573c60a4"
+
+[[lean_lib]]
+name = "TrinityFaceProof"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

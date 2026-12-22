@@ -1,0 +1,388 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Palomar Registry submission metadata for the Trinity-Infinity
+# paper 4 face bundle, prepared 2026-12-22 against Palomar's
+# submission standard (PalomarRegistry/PalomarPolicy CONTRIBUTING.md,
+# section 3) and the upstream mathlib-initiative formalization.yaml
+# v0.4 format, following the layout of the existing entry
+# PALOMAR-2026-12-19-000318.  NOT yet submitted.  Registration form
+# (new registration vs new version of the existing entry) is
+# analysed in trinity-paper4-palomar-packaging-2026-12-22.md: the
+# published Palomar rules assign a new identifier to a new
+# mathematical result, and a new version of an existing ID only to
+# corrections or dependency updates of the same result in the same
+# repository, project path and Comparator configuration; this
+# bundle is a different result in a different repository, so a new
+# registration is the recommended form.  Root licence is MIT, on
+# two grounds: the author's standing rule (decision 7) that
+# implementations are MIT and prose is CC BY 4.0 -- the Lean code
+# in this repository is an implementation; and the
+# golden-window-palomar submission repository is likewise MIT,
+# by the author's decision of 2026-12-19.
+
+version: "v0.4"
+
+project:
+  name: "Trinity-Infinity paper 4: the pure-strategy set on the face x1 = 1 (bundle (1)(2)(3)(4)(5))"
+  description: >-
+    Lean 4 / Mathlib formalisation of five results about the
+    pure-strategy set Q(delta) on the face x1 = 1 of the
+    three-player game G3 of Takuya Nemoto's Trinity-Infinity
+    Series II paper. Q(delta) is defined as the greatest fixed
+    point of the operator Phi(F) = union over a in {0,1}^2 of
+    G_a(F cap D cap [0,1]^2), where G_a(y) = delta*y + (1-delta)*a
+    and D = {y : y2 + y3 >= 1/delta} is player 1's incentive
+    constraint alone. The bundle proves: (1) the operator defined
+    by all three players' incentive constraints, and the operator
+    of the source manuscript's Setting in its conditional form
+    (a player's constraint phi_i(y) >= epsilon, epsilon =
+    (1-delta)/delta, is imposed only when that player cooperates),
+    both coincide with Phi on the face; (2) Q(delta) is empty for
+    delta < 1/2; (3) Q(delta) = {(1,1), (1,delta), (delta,1),
+    (delta,delta)} for 1/2 <= delta < 1/phi (phi the golden
+    ratio); (4) the projection identity
+    u '' (Q(delta) cap D) = survivorS delta in the golden window
+    1/phi < delta < 2/3, where survivorS is the survivor set of
+    the existing entry PALOMAR-2026-12-19-000318, imported from
+    that entry's repository (the pinned palomar-golden-window
+    package) and not redefined here; (5)
+    [1/(2*delta), 1]^2 is contained in Q(delta) for
+    3/4 <= delta < 1 (inclusion only; no statement about
+    volume (Q delta) is made). The APS/Abreu
+    characterisation of the subgame-perfect equilibrium payoff
+    set as this operator's greatest fixed point is not proved
+    here; Q is defined as the gfp. The source paper is a preprint
+    and has not been peer reviewed.
+  authors:
+    - name: "Takuya Nemoto"
+      orcid: "0009-0000-1406-0547"
+  responsible_maintainers:
+    - name: "Takuya Nemoto"
+      orcid: "0009-0000-1406-0547"
+  license: "MIT"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.OC", "cs.GT"]
+  # 91A20 multistage and repeated games; 91A05 two-player games
+  # (the face analysis is coordinatewise); 37B10 symbolic dynamics
+  # (the survivor-set connection, item (4)).
+  msc2020: ["91A20", "91A05", "37B10"]
+
+sources:
+  - title: >-
+      Resolution of the Golden-Window Conjecture and Related Results on
+      beta-Transformations with a Hole and on the Trinity-Infinity
+      Series II Game
+    type: "paper"
+    relationship: "formalizes"
+    authors:
+      - name: "Takuya Nemoto"
+        orcid: "0009-0000-1406-0547"
+    identifier: "doi:10.6084/m9.figshare.35050300"
+    author_endorsement: "participated"
+    note: >-
+      Figshare preprint, 18 November 2026; not peer reviewed. Its
+      Setting defines the game G3 and the incentive constraints
+      whose face form is item (1) of this entry; the same
+      manuscript is the source of the existing entry
+      PALOMAR-2026-12-19-000318 (Theorem 3.2(3), about the
+      survivor set S, a different result).
+  - title: >-
+      Trinity-Infinity paper 4 (pure-strategy dimension and area
+      on the face x1 = 1): step 0, projection, dimension and area
+      results
+    type: "paper"
+    relationship: "formalizes"
+    authors:
+      - name: "Takuya Nemoto"
+        orcid: "0009-0000-1406-0547"
+    author_endorsement: "participated"
+    note: >-
+      Author's manuscript draft, 22 December 2026, unpublished and
+      not peer reviewed. Items (1), (2), (3) and (5) of this entry
+      are its step 0 (items (1)-(3)) and its area theorem for
+      delta >= 3/4 (item (5), inclusion form). Its item (4), the
+      projection identity onto the survivor set, is also part of
+      this entry (proved as TrinityFace.projection_eq_survivorS).
+
+related_formalizations:
+  - id: "cpsbvbng26-dotcom/golden-window-palomar"
+    relationship: "adapts"
+    note: >-
+      The existing Palomar entry PALOMAR-2026-12-19-000318
+      (Theorem 3.2(3) of the golden-window paper, conditional on
+      the Lu-Steiner-Zou dimension formula). This entry imports
+      that entry's GoldenWindowProof library at the pinned commit
+      345abc66773174983003db7726556238573c60a4 of its repository
+      (the palomar-golden-window package, a [[require]] in
+      lakefile.toml, recorded in lake-manifest.json), and refers
+      to its survivorS, phi, X, L, R, T and window definitions
+      without redefining them; no compared theorem of this entry
+      is a theorem of that entry, and that entry's
+      main theorem is not restated here.
+
+status:
+  scope: >-
+    Eight compared theorems (comparator.json theorem_names), all
+    in the TrinityFace namespace of Challenge.lean, with the
+    fourteen Challenge definitions also compared
+    (comparator.json definition_names): TrinityFace.D_all_eq,
+    TrinityFace.Phi_all_eq, TrinityFace.D_cond_eq,
+    TrinityFace.Phi_cond_eq, TrinityFace.Phi_cond_eq_Phi_all
+    (item (1), including the conditional form of the manuscript's
+    Setting), TrinityFace.Q_eq_empty_of_lt_half (item (2)),
+    TrinityFace.Q_eq_four (item (3)) and
+    TrinityFace.square_subset_Q (item (5)). Item (4), the
+    projection identity, is excluded: it is present in the proof
+    library only as the statement
+    TrinityFaceProof.projection_statement, and neither the
+    Challenge/Solution surface nor the compared theorems mention
+    it. The Solution delegates to TrinityFaceProof/Basic.lean and
+    TrinityFaceProof/Main.lean; Solution.lean does not import
+    TrinityFaceProof/Projection.lean. The package builds locally
+    (2026-12-22, Lean/Mathlib v4.35.0-rc2): lake build of
+    Challenge and Solution succeeded (8,937 jobs) and Solution is
+    sorry-free; the only sorries are the eight deliberate ones in
+    Challenge.lean. A direct #print axioms run on the eight
+    TrinityFace surface theorems was completed on 2026-12-22 in
+    the g3-face-palomar repository (lake env lean
+    AxiomCheck.lean, exit status 0): every one of the eight
+    depends only on the three standard axioms propext,
+    Classical.choice and Quot.sound; the recorded output is
+    AxiomCheck.output.txt in that repository. Palomar's own
+    Comparator run has not taken place. Counts below exclude
+    the deliberate sorries in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "TrinityFace.Phi_all_eq"
+      file: "Challenge.lean"
+      sorry_count: 0
+      note: >-
+        Item (1): the operator built from all three players'
+        incentive constraints (three conditions on the
+        continuation point) equals Phi, the operator built from
+        player 1's constraint alone. Proved in the library as
+        TrinityFaceProof.Phi_all_eq via TrinityFaceProof.D_all_eq
+        (also compared).
+    - declaration: "TrinityFace.Phi_cond_eq"
+      file: "Challenge.lean"
+      sorry_count: 0
+      note: >-
+        Item (1), conditional form: the operator of the
+        manuscript's Setting, where under a profile a the
+        constraint phi_i(y) >= epsilon is imposed only on players
+        i with a_i = 1 (cooperators), equals Phi. Proved in the
+        library as TrinityFaceProof.Phi_cond_eq by the sandwich
+        Phi_all subset Phi_cond subset Phi together with
+        Phi_all = Phi; TrinityFace.Phi_cond_eq_Phi_all and
+        TrinityFace.D_cond_eq are also compared.
+    - declaration: "TrinityFace.Q_eq_empty_of_lt_half"
+      file: "Challenge.lean"
+      sorry_count: 0
+      note: >-
+        Item (2): for 0 < delta < 1/2, Q(delta) is empty, since
+        D cap [0,1]^2 is empty (1/delta > 2) and Q is a fixed
+        point of Phi.
+    - declaration: "TrinityFace.Q_eq_four"
+      file: "Challenge.lean"
+      sorry_count: 0
+      note: >-
+        Item (3): for 1/2 <= delta < 1/phi, Q(delta) is the
+        four-point set {(1,1), (1,delta), (delta,1), (delta,delta)}.
+        Via Q cap D = {(1,1)}: on Q cap D the projection
+        coordinate u vanishes, because X(delta) < 1 forces the
+        digit b = 2 - a2 - a3 to be 0 at every iteration.
+    - declaration: "TrinityFace.square_subset_Q"
+      file: "Challenge.lean"
+      sorry_count: 0
+      note: >-
+        Item (5): for 3/4 <= delta < 1, the square
+        [1/(2*delta), 1]^2 is contained in Q(delta), by
+        coinduction (OrderHom.le_gfp): the square is a post-fixed
+        set, covered coordinatewise with no gap exactly when
+        delta >= 3/4. Inclusion only; volume (Q delta) is not
+        stated, since measurability of Q does not follow from the
+        gfp definition.
+    - declaration: "TrinityFace.projection_eq_survivorS"
+      file: "Challenge.lean"
+      sorry_count: 0
+      note: >-
+        Item (4): for delta in the golden window
+        (1/phi < delta < 2/3), the projection of Q(delta) cap D
+        under u is exactly survivorS delta, the survivor set of
+        the existing entry PALOMAR-2026-12-19-000318, imported
+        from the pinned palomar-golden-window package and not
+        redefined here. Proved in the library as
+        TrinityFaceProof.projection_proof: the subset direction
+        by dependent choice on the one-step decomposition (the
+        u-values of the orbit are the iterates of T, and the
+        digit b = 2 never occurs since X(delta) < 2 in the
+        window), the superset direction by coinduction on the
+        set of points admitting an infinite decomposition path,
+        the path above a survivor being built by a series with a
+        fixed digit-choice rule. This fills part of the step
+        that the existing entry's registration left unverified
+        (from the survivor set to the equilibrium payoff set);
+        it states nothing about survivorS's measure or dimension.
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Muse (Meta AI)"]
+      framework: "Muse"
+      role: >-
+        Wrote the TrinityFaceProof formalisation (foundation and
+        items (1), (2), (3), (4), (5)) and this submission package
+        (Challenge/Solution surface, comparator configuration,
+        this metadata) under the author's direction.
+    - method: "agent"
+      models: ["Claude (Anthropic); exact model not recorded"]
+      framework: "Claude Code"
+      role: >-
+        Literature search and reading records for the series;
+        cross-checks of the paper 4 derivations; and the verbatim
+        collation of the operator's definition against the source
+        manuscript's Setting (golden-window-resolution.tex lines
+        388-411 and 755, 2026-12-22), which fixed the conditional
+        form formalised as D_cond / Phi_cond in item (1).
+    - method: "manual"
+      role: >-
+        The author stated the results, chose the formalisation
+        scope and the bundle composition (all five items,
+        including item (4), in the first registration), directed
+        the agents, and is responsible for
+        the result and this metadata.
+  notes: >-
+    AI use is disclosed here. No AI system is listed as an author
+    or maintainer; responsibility rests with the human author.
+
+fidelity:
+  divergences: >-
+    (1) The APS/Abreu characterisation "the subgame-perfect
+    equilibrium payoff set equals the greatest fixed point of
+    this operator" is not proved in Lean. Q(delta) is defined as
+    the greatest fixed point of Phi, and the identification with
+    the SPE payoff set is the manuscript's claim (its Setting and
+    Lemma 1, the latter being item (1) of this entry), not a
+    formalised theorem. (2) The objects are the planar set
+    Q(delta) on the face x1 = 1 of the payoff space, not the
+    golden-window payoff set T_delta itself; nothing here states
+    a result about T_delta. (3) Item (4) of the design, the
+    projection identity u '' (Q(delta) cap D) = survivorS delta in
+    the golden window (1/phi < delta < 2/3), IS part of this
+    entry (TrinityFace.projection_eq_survivorS): it identifies
+    the u-projection of Q cap D with the survivor set as defined
+    in the existing entry PALOMAR-2026-12-19-000318, whose
+    definitions (survivorS, phi, X, L, R, T, window) are imported
+    from that entry's repository at a pinned commit, without
+    redefinition. This entry still claims no result about
+    survivorS's measure or its dimension; the dimension formula
+    for survivorS remains, as in the existing entry, a hypothesis
+    taken from the literature, not a theorem of either entry.
+    (4) Item (5) claims in Lean only the inclusion
+    of the square [1/(2*delta), 1]^2 in Q(delta); the square's own
+    volume (1 - 1/(2*delta))^2 is elementary and is stated in the
+    paper, but volume (Q delta) is not claimed, because
+    measurability of Q does not follow immediately from the gfp
+    definition. (5) The area of Q(delta) on the interval
+    (7/10, 3/4) is unresolved: the paper proves area zero on
+    (1/phi, 7/10] (in the window via the source paper's
+    Proposition 8 and Fubini; on [2/3, 7/10] by an exact integer
+    verification at delta = 7/10 transported by a
+    survival-monotonicity lemma) and positive area for
+    delta >= 3/4, but no area statement of either kind is part of
+    this Lean entry. (6) The operator's definition was matched to
+    the source manuscript's Setting form: the manuscript imposes
+    phi_i(y) >= epsilon only on cooperating players i, and that
+    conditional form is formalised here as D_cond / Phi_cond and
+    proved equal to the player-1-only form (item (1)); the
+    expectation E of the manuscript belongs to the public
+    randomisation device and drops out for the pure-strategy,
+    device-free set Q, so it does not appear in the Lean
+    definitions. The all-players form D_all (three conditions on
+    the continuation point regardless of the profile) is also
+    formalised and proved to give the same operator. (7) D is the
+    half-plane condition only; the unit square is intersected in
+    Phi, and accordingly D_all equals D cap [0,1]^2 rather than
+    D. (8) Registration in Palomar is a record of mechanical
+    re-execution (Comparator acceptance under the permitted
+    axioms), not peer review; the source paper and the paper 4
+    manuscript are preprints/drafts that have not been peer
+    reviewed, and no novelty claim beyond the author's own is
+    made here.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human peer review of the source paper, of the paper 4
+    manuscript, or of the formalisation. The proof library carries
+    an axiom check (AxiomCheck.lean: #print axioms on the library
+    forms of items (1), (2), (3), (5) shows only the three
+    standard axioms) and was audited by AI agents as recorded
+    under automation, but no independent human expert has
+    reviewed the statement fidelity or the proofs. Palomar's own
+    automated editorial review has not taken place; this package
+    has not been submitted.
+
+alignment:
+  namespace: "TrinityFace"
+  statements:
+    - source: "Paper 4, step 0, item (1) (Lemma 1: the all-players operator equals the player-1 operator), with the Setting of the golden-window paper (Figshare DOI 10.6084/m9.figshare.35050300)"
+      lean: "TrinityFace.Phi_all_eq"
+      module: "Challenge.lean"
+      status: "proved"
+      note: >-
+        Proved in Solution.lean by delegation to
+        TrinityFaceProof.Phi_all_eq (via TrinityFaceProof.D_all_eq);
+        TrinityFace.D_all_eq is also a compared theorem.
+    - source: "Paper 4, step 0, item (1) in the manuscript's conditional form (Setting, lines 388-411 and 755 of the manuscript, collated verbatim by Claude Code 2026-12-22)"
+      lean: "TrinityFace.Phi_cond_eq"
+      module: "Challenge.lean"
+      status: "proved"
+      note: >-
+        Proved in Solution.lean by delegation to
+        TrinityFaceProof.Phi_cond_eq; TrinityFace.Phi_cond_eq_Phi_all
+        and TrinityFace.D_cond_eq are also compared theorems.
+    - source: "Paper 4, step 0, item (2) (delta < 1/2 implies Q is empty)"
+      lean: "TrinityFace.Q_eq_empty_of_lt_half"
+      module: "Challenge.lean"
+      status: "proved"
+      note: >-
+        Proved in Solution.lean by delegation to
+        TrinityFaceProof.Q_eq_empty_of_lt_half.
+    - source: "Paper 4, step 0, item (3) (the four-point set for 1/2 <= delta < 1/phi)"
+      lean: "TrinityFace.Q_eq_four"
+      module: "Challenge.lean"
+      status: "proved"
+      note: >-
+        Proved in Solution.lean by delegation to
+        TrinityFaceProof.Q_eq_four. The bound is stated with
+        Real.goldenRatio; the library form uses
+        GoldenWindowProof.phi, an abbrev for Real.goldenRatio.
+    - source: "Paper 4, area theorem for delta >= 3/4 (positive area), inclusion form"
+      lean: "TrinityFace.square_subset_Q"
+      module: "Challenge.lean"
+      status: "proved"
+      note: >-
+        Proved in Solution.lean by delegation to
+        TrinityFaceProof.square_subset_Q. Inclusion only; no
+        volume statement for Q.
+    - source: "Paper 4, step 0, item (4) (projection identity u '' (Q cap D) = survivorS in the golden window)"
+      lean: "TrinityFace.projection_eq_survivorS"
+      module: "Challenge.lean"
+      status: "proved"
+      note: >-
+        Proved in Solution.lean by delegation to
+        TrinityFaceProof.projection_proof
+        (TrinityFaceProof/Projection.lean). survivorS and the
+        window are GoldenWindowProof definitions imported from
+        the existing entry PALOMAR-2026-12-19-000318's repository
+        at the pinned commit, not redefined here; they are also
+        compared definitions in comparator.json.
