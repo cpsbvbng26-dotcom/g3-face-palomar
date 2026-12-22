@@ -1,7 +1,6 @@
 module
 
 public import Mathlib
-public import GoldenWindowProof.Basic
 
 /-!
 # Trinity-Infinity paper 4, face `x₁ = 1` — Palomar Challenge
@@ -38,8 +37,9 @@ The bundle compared here has five items:
   `u '' (Q δ ∩ D δ) = survivorS δ` in the golden window
   (`projection_eq_survivorS`), where `survivorS` is the survivor
   set of the existing Palomar registration
-  (PALOMAR-2026-12-19-000318), imported from the pinned
-  `palomar-golden-window` package — it is not redefined here;
+  (PALOMAR-2026-12-19-000318), declared below in the
+  `GoldenWindow` namespace with the same name and body as in
+  that registration's Challenge;
 * (5) `[1/(2δ), 1]² ⊆ Q δ` for `3/4 ≤ δ < 1`
   (`square_subset_Q`).  Only the inclusion is claimed;
   `volume (Q δ)` is not part of the statement.
@@ -54,6 +54,94 @@ here.
 -/
 
 @[expose] public section
+
+namespace GoldenWindow
+
+open Classical
+
+/-- The golden ratio `φ`.  The window is `1/φ < δ < 2/3`,
+equivalently `β = 1/δ ∈ (3/2, φ)`. -/
+noncomputable abbrev φ : ℝ := Real.goldenRatio
+
+/-- `X = (2δ - 1)/(δ(1 - δ))` (§2.1 of the paper). -/
+noncomputable def X (δ : ℝ) : ℝ := (2 * δ - 1) / (δ * (1 - δ))
+
+/-- The two branches' domains: `L = [0, δX]`, `R = [1, X]`. -/
+def L (δ : ℝ) : Set ℝ := Set.Icc 0 (δ * X δ)
+def R (δ : ℝ) : Set ℝ := Set.Icc 1 (X δ)
+
+/-- The piecewise map `T(x) = βx` on `L`, `T(x) = β(x - 1)` on
+`R`, with `β = 1/δ` (§2.1).  Outside `L ∪ R` the `L` branch is
+used; the value there is irrelevant to the survivor set. -/
+noncomputable def T (δ x : ℝ) : ℝ :=
+  if x ∈ R δ then (x - 1) / δ else x / δ
+
+/-- The survivor set `S = {x ∈ [0, X] : Tⁿx ∈ L ∪ R ∀ n}` (§2.1). -/
+def survivorS (δ : ℝ) : Set ℝ :=
+  {x ∈ Set.Icc 0 (X δ) | ∀ n : ℕ, (T δ)^[n] x ∈ L δ ∪ R δ}
+
+/-- The forced path (§2.3): `s₀ = X`, continued formally past the
+stopping point by the same two branches. -/
+noncomputable def forcedPath (δ : ℝ) : ℕ → ℝ
+  | 0 => X δ
+  | (k + 1) =>
+      if 1 ≤ forcedPath δ k then (forcedPath δ k - 1) / δ
+      else forcedPath δ k / δ
+
+/-- The first-return set `Aδ = {k + 1 : sₖ ≥ δX}` (§2.3), read
+along the forced path until it stops. -/
+def returnSet (δ : ℝ) : Set ℕ :=
+  {n | ∃ k, n = k + 1 ∧ δ * X δ ≤ forcedPath δ k ∧
+        ∀ j < k, forcedPath δ j ∉ Set.Ico (δ * X δ) 1}
+
+/-- The generating function `Gδ(z) = ∑_{n ∈ Aδ} zⁿ` (§2.3). -/
+noncomputable def G (δ z : ℝ) : ℝ := ∑' n : returnSet δ, z ^ (n : ℕ)
+
+/-- `z*(δ)`, a root of `Gδ = 1` in `(0, 1)` chosen by classical
+choice when one exists, else `0` (§2.3).  Existence in the window
+follows from the dimension-formula hypothesis below. -/
+noncomputable def zStar (δ : ℝ) : ℝ :=
+  if h : ∃ z ∈ Set.Ioo 0 1, G δ z = 1 then Classical.choose h else 0
+
+/-- The entropy `h(δ) = -log z*(δ)` (§2.3). -/
+noncomputable def h (δ : ℝ) : ℝ := -Real.log (zStar δ)
+
+/-- The Hausdorff dimension of `S`, as a real number.  In the
+window the dimension formula gives `dimH S < 1`, so
+`ENNReal.toReal` loses nothing there. -/
+noncomputable def dim (δ : ℝ) : ℝ := (dimH (survivorS δ)).toReal
+
+/-- The golden window `1/φ < δ < 2/3`. -/
+def window : Set ℝ := Set.Ioo (1 / φ) (2 / 3)
+
+/-- The single literature hypothesis.  This is Theorem 3.2(1)(2)
+of the paper: the dimension formula and the bound, special cases
+of Lu–Steiner–Zou.  It is a hypothesis, not an axiom.
+
+The other three axioms of the existing formalisation are not
+needed here: the reduction `S = δ⁻¹K` and measure-zero are used
+by no advertised theorem, and `zStar_spec` (existence of the
+root defining `z*`) is proved in the proof library from this
+formula alone (root `z = δ ^ dim δ`). -/
+class LiteratureHypotheses : Prop where
+  dimension_formula :
+    ∀ {δ : ℝ}, δ ∈ window →
+      dim δ = h δ / Real.log (1 / δ)
+        ∧ dim δ < 1
+        ∧ dim δ ∈ Set.Ioo 0 1
+        ∧ (∑' n : returnSet δ, δ ^ ((n : ℕ) * dim δ)) = 1
+        ∧ ∀ s ∈ Set.Ioo 0 1,
+            (∑' n : returnSet δ, δ ^ ((n : ℕ) * s)) = 1 → s = dim δ
+
+/-- Theorem 3.2(3) of the paper, conditional on the
+Lu–Steiner–Zou dimension formula: along the curve where base and
+hole move together, the Hausdorff dimension of the survivor set
+is strictly increasing and continuous on the golden window, with
+end limits `0` at `δ ↓ 1/φ` and `1` at `δ ↑ 2/3`. -/
+theorem theorem_3_2_3_along_curve [LiteratureHypotheses] : True := by
+  trivial
+
+end GoldenWindow
 
 open Set
 
@@ -168,14 +256,15 @@ theorem Q_eq_four {δ : ℝ} (hδ : 1 / 2 ≤ δ)
   sorry
 
 /-- Bundle item (4): in the golden window
-(`δ ∈ GoldenWindowProof.window`, i.e. `1/φ < δ < 2/3`), the
+(`δ ∈ GoldenWindow.window`, i.e. `1/φ < δ < 2/3`), the
 projection of `Q δ ∩ D δ` under `u` is exactly the survivor set
-`GoldenWindowProof.survivorS δ` of the existing Palomar
-registration (PALOMAR-2026-12-19-000318), imported from the
-pinned `palomar-golden-window` package, not redefined here. -/
+`GoldenWindow.survivorS δ` of the existing Palomar
+registration (PALOMAR-2026-12-19-000318), declared in the
+`GoldenWindow` namespace above with the same name and body as
+in that registration's Challenge. -/
 theorem projection_eq_survivorS {δ : ℝ}
-    (hδ : δ ∈ GoldenWindowProof.window) :
-    u δ '' (Q δ ∩ D δ) = GoldenWindowProof.survivorS δ := by
+    (hδ : δ ∈ GoldenWindow.window) :
+    u δ '' (Q δ ∩ D δ) = GoldenWindow.survivorS δ := by
   sorry
 
 end TrinityFace

@@ -27,9 +27,8 @@ incentive constraint alone. The bundle proves:
 - (4) the projection identity `u '' (Q(δ) ∩ D) = survivorS δ` in
   the golden window `1/φ < δ < 2/3`, where `survivorS` is the
   survivor set of the existing Palomar entry
-  PALOMAR-2026-12-19-000318, vendored byte-identically from that
-  entry's repository at a pinned commit (see below), not
-  redefined here;
+  PALOMAR-2026-12-19-000318, declared in the Challenge with the
+  same name and body as in that entry's Challenge (see below);
 - (5) `[1/(2δ), 1]² ⊆ Q(δ)` for `3/4 ≤ δ < 1` (inclusion only;
   no statement about `volume (Q δ)` is made).
 
@@ -50,25 +49,35 @@ automation disclosure and fidelity divergences.
 - `TrinityFaceProof/Basic.lean`, `TrinityFaceProof/Main.lean`,
   `TrinityFaceProof/Projection.lean` — the proof library
   (foundation and items (2), (5); items (1), (3); item (4)).
+- `TrinityFaceProof/GoldenWindowBridge.lean` — the existing
+  entry's `Challenge.lean` (commit
+  `345abc66773174983003db7726556238573c60a4`), copied verbatim,
+  with proofs that its `GoldenWindow` definitions agree with the
+  `GoldenWindowProof` library definitions used by the proof
+  library. The `GoldenWindow` blocks of `G3Face/Challenge.lean`
+  and `G3Face/Solution.lean` are byte-identical to it.
 - The `GoldenWindowProof` library of the existing Palomar entry
   PALOMAR-2026-12-19-000318 (`golden-window-palomar`) is vendored
   in this repository (`GoldenWindowProof.lean` and
-  `GoldenWindowProof/Basic.lean`), byte-identical to the pinned
-  commit `345abc66773174983003db7726556238573c60a4` of that
-  repository; its `survivorS`, `φ`, `X`, `L`, `R`, `T` and `window`
-  definitions are used as they stand, not redefined. It was
-  originally a `[[require]]` dependency; the second submission
-  (2026-12-22, commit `c7be5c308d7c2807cecd3b3d4264786ca9c49456`)
-  failed Palomar's mechanical verification because the canonical
-  Challenge environment's search path contains only the
-  Mathlib-family packages, not repository dependencies, so the
-  import could not be resolved there. The vendoring is the
-  correction.
+  `GoldenWindowProof/Basic.lean`), copied from commit
+  `345abc66773174983003db7726556238573c60a4` of that repository
+  (sha256 `61bea55bef118a7a9d235f5008b9ebcfa19b56d97cdff98a02bf0a3b37937ce2`
+  and `04be41a8aaf625cf5716feda518871a049796665858521c61e4134f6fcb0449f`);
+  the proof library uses its definitions, and the bridge module
+  above proves they agree with the `GoldenWindow` definitions
+  the Challenge compares. It was originally a `[[require]]`
+  dependency; the second submission (2026-12-22, commit
+  `c7be5c308d7c2807cecd3b3d4264786ca9c49456`) failed Palomar's
+  mechanical verification because the canonical Challenge
+  environment's search path contains only the Mathlib-family
+  packages, not repository dependencies, and vendoring it did
+  not change that (third submission). The Challenge therefore
+  follows the existing entry's own form and imports only
+  Mathlib.
 - `comparator.json` — Comparator configuration: the nine bundle
   theorems, the fourteen Challenge definitions and the seven
-  imported `GoldenWindowProof` definitions the item (4) statement
-  rests on, permitted axioms `propext`, `Classical.choice`,
-  `Quot.sound`.
+  `GoldenWindow` definitions the item (4) statement rests on,
+  permitted axioms `propext`, `Classical.choice`, `Quot.sound`.
 - `AxiomCheck.lean` — `#print axioms` record for the nine
   Solution theorems (not a build target; run with
   `lake env lean AxiomCheck.lean`).

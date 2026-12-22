@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import GoldenWindowProof.Basic
 public import TrinityFaceProof.Basic
+public import TrinityFaceProof.GoldenWindowBridge
 public import TrinityFaceProof.Main
 
 /-!
@@ -33,6 +34,19 @@ project directory):
 open Set Topology
 
 namespace TrinityFaceProof
+
+/-- Bridges to the `GoldenWindow` definitions declared in
+`G3Face/Challenge.lean` and `G3Face/Solution.lean` (verbatim
+copies of the existing Palomar registration's Challenge
+declarations, commit
+345abc66773174983003db7726556238573c60a4): `X`, `L`, `R` and
+`window` agree with the library definitions by `rfl`; `φ`, `T`
+and `survivorS` are proved in
+`TrinityFaceProof/GoldenWindowBridge.lean`. -/
+theorem bridge_X : ∀ δ : ℝ, GoldenWindowDecl.X δ = GoldenWindowProof.X δ := fun _ => rfl
+theorem bridge_L : ∀ δ : ℝ, GoldenWindowDecl.L δ = GoldenWindowProof.L δ := fun _ => rfl
+theorem bridge_R : ∀ δ : ℝ, GoldenWindowDecl.R δ = GoldenWindowProof.R δ := fun _ => rfl
+theorem bridge_window : GoldenWindowDecl.window = GoldenWindowProof.window := rfl
 
 /-- Bundle item (4), statement: in the golden window, the
 projection of `Q δ ∩ D δ` under `u` is exactly the survivor set

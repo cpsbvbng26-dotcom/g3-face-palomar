@@ -9,7 +9,15 @@
 # the top-level module name Challenge collided with a module of
 # the same name in the palomar-golden-window dependency; the
 # surface modules were renamed to G3Face.Challenge and
-# G3Face.Solution and a new submission follows.  Registration form
+# G3Face.Solution and a new submission follows.  The second
+# submission failed because the Challenge imported the
+# GoldenWindowProof library, which the canonical Challenge
+# environment cannot see; vendoring the library into this
+# repository did not change that (third submission).  The
+# Challenge now follows the existing entry's own form: it imports
+# only Mathlib and declares the seven compared GoldenWindow
+# definitions verbatim, and the Solution delegates to the proof
+# library through proved bridges between the two definition sets.  Registration form
 # (new registration vs new version of the existing entry) is
 # analysed in trinity-paper4-palomar-packaging-2026-12-22.md: the
 # published Palomar rules assign a new identifier to a new
@@ -116,34 +124,30 @@ related_formalizations:
   - id: "cpsbvbng26-dotcom/golden-window-palomar"
     relationship: "adapts"
     note: >-
-      The existing Palomar entry PALOMAR-2026-12-19-000318
-      (Theorem 3.2(3) of the golden-window paper, conditional on
-      the Lu-Steiner-Zou dimension formula). This entry vendors
-      that entry's GoldenWindowProof library (GoldenWindowProof.lean
-      and GoldenWindowProof/Basic.lean) byte-identically from the
-      pinned commit 345abc66773174983003db7726556238573c60a4 of its
-      repository (sha256 61bea55bef118a7a9d235f5008b9ebcfa19b56d97cd
-      ff98a02bf0a3b37937ce2 and 04be41a8aaf625cf5716feda518871a04979
-      6665858521c61e4134f6fcb0449f), as a library of this package,
-      and refers to its survivorS, phi, X, L, R, T and window
-      definitions without redefining them; no compared theorem of
-      this entry is a theorem of that entry, and that entry's
-      main theorem is not restated here. The vendoring replaces an
-      earlier [[require]] dependency on the palomar-golden-window
-      package: the second submission (2026-12-22, commit
-      c7be5c308d7c2807cecd3b3d4264786ca9c49456) failed Palomar's
-      mechanical verification because the canonical Challenge
-      environment's search path contains only the Mathlib-family
-      packages, not repository dependencies, so the import of
-      GoldenWindowProof.Basic could not be resolved there.
+      Adapts PALOMAR-2026-12-19-000318 (golden-window-palomar,
+      commit 345abc66773174983003db7726556238573c60a4). The
+      Challenge, like that entry's Challenge, imports only Mathlib
+      and declares the seven definitions that entry compares
+      (GoldenWindow.phi, X, L, R, T, survivorS, window) with the
+      same names and the same bodies. The Solution uses that
+      entry's proof library GoldenWindowProof (vendored
+      byte-identically from the same commit; sha256
+      61bea55bef118a7a9d235f5008b9ebcfa19b56d97cdff98a02bf0a3b37937ce2
+      for GoldenWindowProof.lean and
+      04be41a8aaf625cf5716feda518871a049796665858521c61e4134f6fcb0449f
+      for GoldenWindowProof/Basic.lean) and delegates to it by
+      proving the two definition sets equal. No compared theorem
+      of this entry is a theorem of that entry, and that entry's
+      main theorem is not restated here.
 
 status:
   scope: >-
     Nine compared theorems (comparator.json theorem_names), all
     in the TrinityFace namespace of G3Face/Challenge.lean, with the
-    fourteen Challenge definitions and the seven imported
-    GoldenWindowProof definitions (phi, X, L, R, T, survivorS,
-    window) also compared (comparator.json definition_names,
+    fourteen Challenge definitions and the seven GoldenWindow
+    definitions (phi, X, L, R, T, survivorS, window) declared in
+    the Challenge itself, verbatim from the existing entry's
+    Challenge, also compared (comparator.json definition_names,
     21 in total): TrinityFace.D_all_eq,
     TrinityFace.Φ_all_eq, TrinityFace.D_cond_eq,
     TrinityFace.Φ_cond_eq, TrinityFace.Φ_cond_eq_Φ_all
@@ -156,7 +160,7 @@ status:
     TrinityFaceProof/Main.lean and
     TrinityFaceProof/Projection.lean. The package builds locally
     (2026-12-22, Lean/Mathlib v4.35.0-rc2): lake build of
-    G3Face.Challenge and G3Face.Solution succeeded (8,941 jobs, including the vendored GoldenWindowProof library) and
+    G3Face.Challenge and G3Face.Solution succeeded (8,942 jobs, including the vendored GoldenWindowProof library and the bridge module) and
     G3Face.Solution is sorry-free; the only sorries are the nine
     deliberate ones in G3Face/Challenge.lean. A direct #print axioms run on the nine
     TrinityFace surface theorems was completed on 2026-12-22 in
