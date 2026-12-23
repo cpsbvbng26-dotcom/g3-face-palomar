@@ -55,9 +55,12 @@ project:
     ratio); (4) the projection identity
     u '' (Q(delta) cap D) = survivorS delta in the golden window
     1/phi < delta < 2/3, where survivorS is the survivor set of
-    the existing entry PALOMAR-2026-12-19-000318, vendored
-    byte-identically from that entry's repository at the pinned
-    commit (see related_formalizations) and not redefined here; (5)
+    the existing entry PALOMAR-2026-12-19-000318, declared locally in G3Face/Challenge.lean, word for word as in
+    that entry's Challenge.lean at the pinned commit (the Challenge
+    imports only Mathlib; CI compares the text), while
+    G3Face/Solution.lean reaches the vendored GoldenWindowProof
+    library through the proved equality lemmas of
+    TrinityFaceProof/GoldenWindowBridge.lean (see related_formalizations); (5)
     [1/(2*delta), 1]^2 is contained in Q(delta) for
     3/4 <= delta < 1 (inclusion only; no statement about
     volume (Q delta) is made). The APS/Abreu
@@ -238,9 +241,12 @@ status:
         Item (4): for delta in the golden window
         (1/phi < delta < 2/3), the projection of Q(delta) cap D
         under u is exactly survivorS delta, the survivor set of
-        the existing entry PALOMAR-2026-12-19-000318, vendored
-        byte-identically from that entry's repository at the
-        pinned commit and not redefined here. Proved in the
+        the existing entry PALOMAR-2026-12-19-000318, declared locally in G3Face/Challenge.lean, word for word as in
+        that entry's Challenge.lean at the pinned commit (the Challenge
+        imports only Mathlib; CI compares the text), while
+        G3Face/Solution.lean reaches the vendored GoldenWindowProof
+        library through the proved equality lemmas of
+        TrinityFaceProof/GoldenWindowBridge.lean. Proved in the
         library as
         TrinityFaceProof.projection_proof: the subset direction
         by dependent choice on the one-step decomposition (the
@@ -274,6 +280,18 @@ automation:
         manuscript's Setting (golden-window-resolution.tex lines
         388-411 and 755, 2026-12-22), which fixed the conditional
         form formalised as D_cond / Φ_cond in item (1).
+        It also wrote the repository's CI (2026-12-22/23), which on
+        every push checks: lake build of the libraries and of
+        G3Face.Challenge / G3Face.Solution; that the only sorrys in
+        code are the deliberate ones in G3Face/Challenge.lean, one
+        per compared theorem; that the seven compared GoldenWindow
+        definitions match the existing entry's Challenge.lean
+        word for word; and #print axioms for the nine compared
+        theorems of G3Face/Solution.lean against the permitted
+        axioms. Claude Code did not write or review the Lean proofs
+        in TrinityFaceProof/ or GoldenWindowProof/; no AI audit of
+        those proofs beyond the Lean kernel's check and the CI above
+        is claimed.
     - method: "manual"
       role: >-
         The author stated the results, chose the formalisation
@@ -302,9 +320,13 @@ fidelity:
     entry (TrinityFace.projection_eq_survivorS): it identifies
     the u-projection of Q cap D with the survivor set as defined
     in the existing entry PALOMAR-2026-12-19-000318, whose
-    definitions (survivorS, phi, X, L, R, T, window) are imported
-    from that entry's repository at a pinned commit, without
-    redefinition. This entry still claims no result about
+    definitions (survivorS, phi, X, L, R, T, window) are
+    declared locally in G3Face/Challenge.lean, word for word as in
+    that entry's Challenge.lean at the pinned commit (the Challenge
+    imports only Mathlib; CI compares the text), while
+    G3Face/Solution.lean reaches the vendored GoldenWindowProof
+    library through the proved equality lemmas of
+    TrinityFaceProof/GoldenWindowBridge.lean. This entry still claims no result about
     survivorS's measure or its dimension; the dimension formula
     for survivorS remains, as in the existing entry, a hypothesis
     taken from the literature, not a theorem of either entry.
@@ -425,8 +447,11 @@ alignment:
         Proved in G3Face/Solution.lean by delegation to
         TrinityFaceProof.projection_proof
         (TrinityFaceProof/Projection.lean). survivorS and the
-        window are GoldenWindowProof definitions vendored
-        byte-identically from the existing entry
-        PALOMAR-2026-12-19-000318's repository at the pinned
-        commit, not redefined here; they are also
+        window are the existing entry PALOMAR-2026-12-19-000318's
+        definitions, declared locally in G3Face/Challenge.lean, word for word as in
+        that entry's Challenge.lean at the pinned commit (the Challenge
+        imports only Mathlib; CI compares the text), while
+        G3Face/Solution.lean reaches the vendored GoldenWindowProof
+        library through the proved equality lemmas of
+        TrinityFaceProof/GoldenWindowBridge.lean; they are also
         compared definitions in comparator.json.
