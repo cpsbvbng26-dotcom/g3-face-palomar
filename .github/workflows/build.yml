@@ -2,8 +2,9 @@ name: build
 
 # Every push and pull request: fetch the Mathlib build cache for the pinned
 # Mathlib, build TrinityFaceProof, Challenge and Solution, check that the only
-# `sorry`s are the deliberate ones in Challenge.lean (one per compared theorem),
-# and check that every compared theorem of Solution depends only on the
+# `sorry`s are the deliberate ones in the Challenge (one per compared theorem),
+# check that the compared GoldenWindow definitions match the existing entry's
+# Challenge.lean, and check that every compared theorem of Solution depends only on the
 # permitted axioms of comparator.json.
 # `lake comparator` (the Palomar judge) needs its own sandbox and is not run here.
 
@@ -37,7 +38,9 @@ jobs:
       - run: lean --version
       - name: Mathlib cache and build
         run: lake exe cache get && lake build
-      - name: The only sorrys are the deliberate ones in Challenge.lean (comments removed first)
+      - name: The only sorrys are the deliberate ones in the Challenge of comparator.json (comments removed first)
         run: python3 .github/no_sorry.py
+      - name: The compared GoldenWindow definitions are the existing entry's, word for word
+        run: python3 .github/same_definitions.py && python3 .github/same_definitions.py --break
       - name: Axioms of the compared theorems (AxiomCheck.lean against comparator.json)
         run: lake env lean AxiomCheck.lean > axioms.out 2>&1; cat axioms.out; python3 .github/axioms.py axioms.out
