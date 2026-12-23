@@ -169,6 +169,13 @@ left over from before the modules were renamed to `G3Face.Challenge`
 and `G3Face.Solution` (commit `c7be5c3`), were removed on
 2026-12-23. They were not built and nothing referred to them.
 
+## Archive
+
+Software Heritage archived this repository on 2026-12-23 at 02:52 UTC, at the operator's request (Save code now): snapshot
+`swh:1:snp:ab950da2a7690fab99fbe7378839a81d22df5a8c`, with `main` at
+`swh:1:rev:595dac7edbeb400b94a4201760399ad8cd08c8c0`. Later commits are not in this snapshot.
+The archive preserves the code; it is not a review and not an index.
+
 ## Licence
 
 MIT. See `LICENSE` at the repository root. Grounds: the author's standing rule

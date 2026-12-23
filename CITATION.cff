@@ -8,6 +8,10 @@ authors:
     given-names: Takuya
     orcid: "https://orcid.org/0009-0000-1406-0547"
 repository-code: "https://github.com/cpsbvbng26-dotcom/g3-face-palomar"
+identifiers:
+  - type: swh
+    value: "swh:1:snp:ab950da2a7690fab99fbe7378839a81d22df5a8c"
+    description: "Software Heritage snapshot, 2026-12-23"
 license: MIT
 keywords:
   - Lean 4
