@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{url}
+\makeatletter\g@addto@macro\UrlBreaks{\do0\do1\do2\do3\do4\do5\do6\do7\do8\do9\do a\do b\do c\do d\do e\do f\do F\do G\do P\do T\do W\do o\do r}\makeatother
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Lean 4 Formalisation of the Pure-Strategy Set on the Face x1 = 1 of the Three-Player Game G3: Scope, Assumptions and Checks},pdfauthor={Takuya Nemoto}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{3em}
+
+\title{A Lean~4 Formalisation of the Pure-Strategy Set on the Face $x_1 = 1$ of the Three-Player Game $G_3$: Scope, Assumptions and Checks}
+\author{Takuya Nemoto\\[2pt]
+\small Unaffiliated, Japan \quad ORCID \href{https://orcid.org/0009-0000-1406-0547}{0009-0000-1406-0547}}
+\date{23 December 2026\\[2pt]\small DOI \href{https://doi.org/10.6084/m9.figshare.35476471}{10.6084/m9.figshare.35476471}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report describes a Lean~4 / Mathlib formalisation of five results about the set $Q(\delta)$ on the face $x_1 = 1$ of the three-player repeated game $G_3$ studied in the author's paper resolving the golden-window conjecture.
+$Q(\delta)$ is defined as the greatest fixed point of an operator built from player~1's incentive constraint.
+The formalisation proves that two other forms of the operator coincide with it, that $Q(\delta)$ is empty for $\delta < 1/2$, that it has exactly four points for $1/2 \le \delta < 1/\varphi$, that a projection of it is the survivor set of the golden window for $1/\varphi < \delta < 2/3$, and that it contains a square for $3/4 \le \delta < 1$.
+Every compared theorem depends only on Lean's standard axioms.
+The formalisation is registered with the Palomar Registry as PALOMAR-2026-12-23-000098, version~1; that registration records a mechanical replay of the proofs and is not a peer review.
+The report states what is and is not verified, and how each claim can be checked again.
+\end{abstract}
+
+\section{What is formalised}
+
+Write a point of the face as $y = (y_2, y_3) \in \mathbb{R}^2$, let $0 < \delta < 1$ be the discount factor, and for $a \in \{0,1\}^2$ let $G_a(y) = \delta y + (1-\delta) a$.
+Let $D = \{\, y : y_2 + y_3 \ge 1/\delta \,\}$ be player~1's incentive constraint and $[0,1]^2$ the unit square.
+The operator is
+\[
+  \Phi(F) \;=\; \bigcup_{a \in \{0,1\}^2} G_a\bigl(F \cap D \cap [0,1]^2\bigr),
+\]
+which is monotone, and $Q(\delta)$ is defined as its greatest fixed point (Knaster--Tarski, \code{OrderHom.gfp}).
+The identification of the subgame-perfect equilibrium payoff set with this greatest fixed point, in the sense of Abreu, Pearce and Stacchetti~\cite{aps}, is the claim of the source paper~\cite{resolution}; it is a definition here, not a theorem.
+
+The formalisation proves five items (Lean names in Table~\ref{tab:items}):
+\begin{enumerate}
+  \item The operator built from all three players' incentive constraints, and the operator of the source paper's Setting in its conditional form (a player's constraint is imposed only when that player cooperates), both coincide with $\Phi$ for $\delta > 0$.
+  \item $Q(\delta) = \emptyset$ for $0 < \delta < 1/2$.
+  \item $Q(\delta) = \{(1,1), (1,\delta), (\delta,1), (\delta,\delta)\}$ for $1/2 \le \delta < 1/\varphi$, where $\varphi$ is the golden ratio.
+  \item For $1/\varphi < \delta < 2/3$, the image of $Q(\delta) \cap D$ under $u(y) = (2 - y_2 - y_3)/(1-\delta)$ is exactly the survivor set $S_\delta$ of the $\beta$-transformation with a hole of the golden window, as defined in the earlier Palomar entry PALOMAR-2026-12-19-000318~\cite{palomar318}.
+  \item $[1/(2\delta), 1]^2 \subseteq Q(\delta)$ for $3/4 \le \delta < 1$. Only the inclusion is claimed; nothing is stated about the area of $Q(\delta)$.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Item & Theorems in \code{G3Face/Solution.lean} (namespace \code{TrinityFace}) \\
+\midrule
+(1) & \code{D\_all\_eq}, \code{$\Phi$\_all\_eq}, \code{D\_cond\_eq}, \code{$\Phi$\_cond\_eq}, \code{$\Phi$\_cond\_eq\_$\Phi$\_all} \\
+(2) & \code{Q\_eq\_empty\_of\_lt\_half} \\
+(3) & \code{Q\_eq\_four} \\
+(4) & \code{projection\_eq\_survivorS} \\
+(5) & \code{square\_subset\_Q} \\
+\bottomrule
+\end{tabular}
+\caption{The nine compared theorems.}
+\label{tab:items}
+\end{table}
+
+\section{How the code is organised}
+
+The deposited code is the repository \href{https://github.com/cpsbvbng26-dotcom/g3-face-palomar}{cpsbvbng26-dotcom/g3-face-palomar} at commit \nolinkurl{617598cb8bd6580d7447a4f4492f6efc72363411}, the commit registered with Palomar.
+It is built with Lean~4~\cite{lean4} \code{v4.35.0-rc2} and Mathlib~\cite{mathlib} \code{v4.35.0-rc2}, pinned in \code{lean-toolchain} and \code{lake-manifest.json}.
+\begin{itemize}
+  \item \code{G3Face/Challenge.lean} states the definitions and the nine theorems, each with a deliberate \code{sorry}. It imports only Mathlib.
+  It also declares the seven definitions of the earlier entry that item~(4) needs ($\varphi$, $X$, $L$, $R$, $T$, the survivor set and the window), word for word as in that entry's \code{Challenge.lean} at commit \code{345abc6}.
+  \item \code{G3Face/Solution.lean} repeats the statements and proves them by delegation to the proof library.
+  \item \code{TrinityFaceProof/} is the proof library: \code{Basic.lean} (foundation, items (2) and (5)), \code{Main.lean} (items (1) and (3)) and \code{Projection.lean} (item (4)).
+  \item \code{GoldenWindowProof/} is the proof library of the earlier entry, copied byte for byte from the same commit. \nolinkurl{TrinityFaceProof/GoldenWindowBridge.lean} proves that the declared definitions agree with that library's ($\varphi$ and $T$ definitionally, and the survivor set as an equality of sets).
+  \item \code{comparator.json} names the compared definitions and theorems and the permitted axioms for Palomar's judge.
+\end{itemize}
+The root files \code{Challenge.lean} and \code{Solution.lean} at this commit are left over from before the modules were renamed. They are not built and nothing refers to them; they were removed from the repository's main branch on 2026-12-23.
+
+\section{What was checked, and how}
+
+\begin{enumerate}
+  \item \textbf{Build.} \code{lake exe cache get \&\& lake build} completes (8942 jobs) in GitHub Actions.
+  \item \textbf{Axioms.} \code{AxiomCheck.lean} runs \code{\#print axioms} on each of the nine theorems of \code{G3Face/Solution.lean}. Each depends only on \code{propext}, \code{Classical.choice} and \code{Quot.sound}. No hypothesis class is assumed: in particular item~(4) does not use the dimension formula that the earlier entry takes as a hypothesis.
+  \item \textbf{Sorry.} In the files that are built, the only \code{sorry}s are the nine deliberate ones in \code{G3Face/Challenge.lean}. The unbuilt root \code{Challenge.lean} (Section~2) carries the same nine. At the registered commit, the repository's own \code{sorry} check counted that file as well and failed; the check was corrected on the main branch.
+  \item \textbf{Definitions.} The seven declared definitions are compared with the earlier entry's \code{Challenge.lean}, fetched at a fixed commit and SHA-256; the comparison runs in CI on the repository's main branch.
+  \item \textbf{Palomar.} Palomar's mechanical verification of this commit succeeded on 2026-12-22, and its automated review reported no blocking problems. The registration PALOMAR-2026-12-23-000098, version~1, followed on 2026-12-23.
+\end{enumerate}
+Item~4 was added to CI after the registered commit, on the main branch. The files it checks are identical at the registered commit and on main.
+
+\section{What is not verified}
+
+\begin{itemize}
+  \item The characterisation of the equilibrium payoff set as the greatest fixed point~\cite{aps}. $Q(\delta)$ is defined as the greatest fixed point; whether it is the equilibrium payoff set of the game is the source paper's claim.
+  \item Any statement about the golden-window payoff set $T_\delta$ itself, the measure or dimension of the survivor set, or the area of $Q(\delta)$. The dimension of the survivor set is given by results of Lu, Steiner and Zou~\cite{lsz}, which the earlier entry takes as a hypothesis and this formalisation does not use.
+  \item That the Lean definitions say what the source paper says. The translation of the paper's definitions into Lean is a choice; another translation could give other theorems.
+\end{itemize}
+Nothing here has been peer reviewed. Neither Palomar nor this deposit reviews the mathematics.
+
+\section{Use of language models}
+
+The Lean formalisation (the proof library, the Challenge and Solution surfaces, \code{comparator.json} and \code{formalization.yaml}) was written with Muse (Meta) under the author's direction.
+Claude Code (Anthropic) wrote the repository's CI and its check scripts, the citation metadata, and the text of this report; it did not write or review the Lean proofs.
+No language model is an author. The author stated the results, chose the scope, and is responsible for the content.
+
+\section{Licences}
+
+This report and the code bundle (the repository at the registered commit) are deposited together at Figshare, \href{https://doi.org/10.6084/m9.figshare.35476471}{doi:10.6084/m9.figshare.35476471}. This report is released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). The code is released under the MIT licence, as stated in its \code{LICENSE} file.
+
+\begin{thebibliography}{9}
+\bibitem{aps} D.~Abreu, D.~Pearce and E.~Stacchetti, Toward a theory of discounted repeated games with imperfect monitoring, \emph{Econometrica} 58(5) (1990) 1041--1063. \href{https://doi.org/10.2307/2938299}{doi:10.2307/2938299}.
+\bibitem{lsz} J.~Lu, W.~Steiner and Y.~Zou, Hausdorff dimension of double-base expansions and binary shifts with a hole, \emph{Bulletin of the London Mathematical Society} 58(4) (2026). \href{https://doi.org/10.1112/blms.70344}{doi:10.1112/blms.70344}.
+\bibitem{resolution} T.~Nemoto, Resolution of the golden-window conjecture and related results on $\beta$-transformations with a hole and on the Trinity-Infinity Series II game, preprint, Hexagon hexagon:2612.04870v2 (2026); copy at Zenodo, \href{https://doi.org/10.5281/zenodo.25528468}{doi:10.5281/zenodo.25528468}. Not peer reviewed.
+\bibitem{palomar318} T.~Nemoto, Golden-window conjecture: Theorem 3.2(3) (conditional), Palomar Registry PALOMAR-2026-12-19-000318, version~1 (2026). \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000318&version=1}.
+\bibitem{lean4} L.~de~Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science, Springer (2021) 625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs} (2020) 367--381. \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\end{thebibliography}
+
+\end{document}

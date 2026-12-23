@@ -159,6 +159,7 @@ language model is an author.
   `.github/same_definitions.py`, `.github/axioms.py`: the CI
   described above.
 - `CITATION.cff`, `codemeta.json`: citation metadata.
+- `report/g3-face-report.tex` and `report/g3-face-report.pdf`: a short technical report on the scope, assumptions and checks of the formalisation at the registered commit, written for deposit on Figshare with the code (CC BY 4.0).
 - `SECURITY.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md`,
   `CONTRIBUTING.md`, `.github/pull_request_template.md`: the
   community files, copies of the canonical files kept in
