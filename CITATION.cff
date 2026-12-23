@@ -1,14 +1,21 @@
 cff-version: 1.2.0
 message: "If you use this formalisation, please cite it as below."
 title: "Pure-strategy payoffs on the face x1 = 1 of the game G3: Lean formalisation (Palomar Registry submission)"
-abstract: "Lean 4 formalisation of five results on the pure-strategy set Q(delta) on the face x1 = 1 of the three-player game G3, where Q(delta) is defined as the greatest fixed point of the self-generation operator: the operator built from all players' incentive constraints, and the conditional form of the source paper's Setting, both equal the operator built from player 1's constraint alone; Q is empty for delta < 1/2; Q is four points for 1/2 <= delta < 1/phi; in the golden window the projection of Q intersected with player 1's region equals the survivor set of the existing Palomar entry PALOMAR-2026-12-19-000318, imported at a pinned commit; and a square is contained in Q for 3/4 <= delta < 1. The game-theoretic characterisation of the equilibrium payoff set as this greatest fixed point is not proved here. Not yet registered with the Palomar Registry; a registration records a proof replay, not a peer review."
+abstract: "Lean 4 formalisation of five results on the pure-strategy set Q(delta) on the face x1 = 1 of the three-player game G3, where Q(delta) is defined as the greatest fixed point of the self-generation operator: the operator built from all players' incentive constraints, and the conditional form of the source paper's Setting, both equal the operator built from player 1's constraint alone; Q is empty for delta < 1/2; Q is four points for 1/2 <= delta < 1/phi; in the golden window the projection of Q intersected with player 1's region equals the survivor set of the existing Palomar entry PALOMAR-2026-12-19-000318, whose definitions the Challenge declares word for word as in that entry; and a square is contained in Q for 3/4 <= delta < 1. The game-theoretic characterisation of the equilibrium payoff set as this greatest fixed point is not proved here. Registered with the Palomar Registry as PALOMAR-2026-12-23-000098, version 1 (2026-12-23); a registration records a proof replay, not a peer review."
 type: software
 authors:
   - family-names: Nemoto
     given-names: Takuya
     orcid: "https://orcid.org/0009-0000-1406-0547"
 repository-code: "https://github.com/cpsbvbng26-dotcom/g3-face-palomar"
+doi: 10.6084/m9.figshare.35476471
 identifiers:
+  - type: doi
+    value: "10.6084/m9.figshare.35476471"
+    description: "Figshare: the code at the registered commit and the technical report, 2026-12-23"
+  - type: other
+    value: "PALOMAR-2026-12-23-000098"
+    description: "Palomar Registry entry, version 1, registered 2026-12-23"
   - type: swh
     value: "swh:1:snp:ab950da2a7690fab99fbe7378839a81d22df5a8c"
     description: "Software Heritage snapshot, 2026-12-23"

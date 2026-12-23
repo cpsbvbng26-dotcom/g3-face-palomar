@@ -137,9 +137,20 @@ payoff set `T_δ` itself; any statement about `volume (Q δ)`, so item
 formalised; and the survivor-set results of the existing entry, which
 this bundle uses but does not re-prove.
 
-Registration status: not yet registered. A Palomar registration
-records a proof replay; it is not a peer review, and no human expert
-has reviewed the statements or the proofs.
+Registration status: registered with the Palomar Registry as
+PALOMAR-2026-12-23-000098, version 1, on 2026-12-23 (07:35 UTC), at
+commit `617598cb8bd6580d7447a4f4492f6efc72363411`, as shown on the
+submission page. On 2026-12-23 the public registry did not list the
+entry yet. A Palomar registration records a proof replay; it is not a
+peer review, and no human expert has reviewed the statements or the
+proofs.
+
+Archived with a DOI: the code at the registered commit and the
+technical report in `report/` are deposited together at Figshare,
+[10.6084/m9.figshare.35476471](https://doi.org/10.6084/m9.figshare.35476471)
+(published 2026-12-23; item type Preprint; the report under CC BY 4.0,
+the code under MIT). The MD5 of both files there matches the files
+built here.
 
 ## Language models
 
