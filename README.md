@@ -140,8 +140,10 @@ this bundle uses but does not re-prove.
 Registration status: registered with the Palomar Registry as
 PALOMAR-2026-12-23-000098, version 1, on 2026-12-23 (07:35 UTC), at
 commit `617598cb8bd6580d7447a4f4492f6efc72363411`, as shown on the
-submission page. On 2026-12-23 the public registry did not list the
-entry yet. A Palomar registration records a proof replay; it is not a
+submission page. The public entry is
+<https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000098&version=1>;
+read on 2026-12-23, it shows "Registered on 23 December 2026" and the
+same commit. A Palomar registration records a proof replay; it is not a
 peer review, and no human expert has reviewed the statements or the
 proofs.
 
