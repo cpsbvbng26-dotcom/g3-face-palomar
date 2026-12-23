@@ -100,32 +100,78 @@ standard ones, kernel replay.
 
 Toolchain: `leanprover/lean4:v4.35.0-rc2` with the matching
 Mathlib, pinned in `lean-toolchain` and `lake-manifest.json`.
-Dependencies are resolved through the `[[require]]` in
-`lakefile.toml`; `.lake/` is not part of the repository.
+Mathlib is the only `[[require]]` in `lakefile.toml`; the
+`GoldenWindowProof` library is vendored. `.lake/` is not part of the
+repository.
 
 ## What has and has not been checked
 
-<!-- PLACEHOLDER: to be written by Claude Code, as in
-     golden-window-palomar (2026-12-21). -->
+Checked by CI (`.github/workflows/build.yml`) on every push and pull
+request:
+
+- `lake build` of the libraries, `G3Face.Challenge` and
+  `G3Face.Solution`;
+- that the only `sorry`s in code are the deliberate ones in the
+  Challenge that `comparator.json` names (`G3Face/Challenge.lean`),
+  one per compared theorem;
+- that each `GoldenWindow` definition compared in `comparator.json`
+  has the same text in `G3Face/Challenge.lean`, in
+  `G3Face/Solution.lean` and in the `Challenge.lean` of the existing
+  entry at commit `345abc66773174983003db7726556238573c60a4`, fetched
+  with a fixed sha256 (`.github/same_definitions.py`; its `--break`
+  run changes each definition and removes one, and each change must
+  fail);
+- that `#print axioms` (`AxiomCheck.lean`) shows each compared
+  theorem of Solution depending only on the permitted axioms of
+  `comparator.json` (`propext`, `Classical.choice`, `Quot.sound`).
+
+Not run in CI: `lake comparator`, the Palomar judge, which needs its
+own sandbox.
+
+Verified by Lean, from the stated definitions: the nine compared
+theorems listed in `comparator.json`. Not verified here: the
+characterisation of the subgame-perfect equilibrium payoff set as the
+greatest fixed point `Q` (it is a definition here); the golden-window
+payoff set `T_δ` itself; any statement about `volume (Q δ)`, so item
+(5) is an inclusion only and the area results of paper 4 are not
+formalised; and the survivor-set results of the existing entry, which
+this bundle uses but does not re-prove.
+
+Registration status: not yet registered. A Palomar registration
+records a proof replay; it is not a peer review, and no human expert
+has reviewed the statements or the proofs.
 
 ## Language models
 
-<!-- PLACEHOLDER: to be written by Claude Code, as in
-     golden-window-palomar (2026-12-21).  The automation
-     disclosure in formalization.yaml is the interim record. -->
+The formalisation, the Challenge/Solution surface, the proof
+libraries, `comparator.json`, `formalization.yaml` and the rest of
+this README were made with the language model Muse (Meta), as
+recorded under `automation` in `formalization.yaml`. Claude Code
+(Anthropic) added the CI and its check scripts, `CITATION.cff`,
+`codemeta.json`, `LICENSE`, the community files, and the sections
+"What has and has not been checked", "Language models" and
+"Repository apparatus" (2026-12-22, rewritten on 2026-12-23). No
+language model is an author.
 
 ## Repository apparatus
 
-<!-- PLACEHOLDER: CI (lake build plus the
-     no-sorry-outside-G3Face/Challenge.lean check), CITATION.cff,
-     codemeta.json and the canonical file
-     set (SECURITY.md, code of conduct, etc.) are to be added by
-     Claude Code, as in golden-window-palomar (2026-12-21). -->
+- `.github/workflows/build.yml`, `.github/no_sorry.py`,
+  `.github/same_definitions.py`, `.github/axioms.py`: the CI
+  described above.
+- `CITATION.cff`, `codemeta.json`: citation metadata.
+- `SECURITY.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md`,
+  `CONTRIBUTING.md`, `.github/pull_request_template.md`: the
+  community files, copies of the canonical files kept in
+  [cpsbvbng26-dotcom](https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom).
+
+The surface files `Challenge.lean` and `Solution.lean` at the root,
+left over from before the modules were renamed to `G3Face.Challenge`
+and `G3Face.Solution` (commit `c7be5c3`), were removed on
+2026-12-23. They were not built and nothing referred to them.
 
 ## Licence
 
-MIT. See `LICENSE` at the repository root (to be placed with the
-repository apparatus above). Grounds: the author's standing rule
+MIT. See `LICENSE` at the repository root. Grounds: the author's standing rule
 (decision 7) that implementations are MIT and prose is CC BY 4.0 —
 the Lean code here is an implementation; and the
 golden-window-palomar submission repository is likewise MIT, by

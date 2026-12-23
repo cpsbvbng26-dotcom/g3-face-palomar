@@ -1,7 +1,8 @@
-"""Fail unless the only `sorry`/`admit` in code are the deliberate ones in Challenge.lean.
+"""Fail unless the only `sorry`/`admit` in code are the deliberate ones in the Challenge.
 
-Challenge.lean states each compared theorem of comparator.json with one `sorry`,
-so the expected count is read from comparator.json, not written here.
+The Challenge (comparator.json challenge_module, e.g. G3Face.Challenge -> G3Face/Challenge.lean)
+states each compared theorem of comparator.json with one `sorry`, so both the file and the
+expected count are read from comparator.json, not written here.
 """
 import json, pathlib, re, sys
 
@@ -17,11 +18,13 @@ def code(text):
         i += 1
     return "".join(out)
 
-expected = len(json.loads(pathlib.Path("comparator.json").read_text(encoding="utf-8"))["theorem_names"])
+cfg = json.loads(pathlib.Path("comparator.json").read_text(encoding="utf-8"))
+challenge = cfg["challenge_module"].replace(".", "/") + ".lean"
+expected = len(cfg["theorem_names"])
 hits = {}
 for f in sorted(pathlib.Path(".").rglob("*.lean")):
     if ".lake" in f.parts: continue
     n = len(re.findall(r"\b(?:sorry|admit)\b", code(f.read_text(encoding="utf-8"))))
     if n: hits[str(f)] = n
-print(hits, "expected", {"Challenge.lean": expected})
-sys.exit(0 if hits == {"Challenge.lean": expected} else 1)
+print(hits, "expected", {challenge: expected})
+sys.exit(0 if hits == {challenge: expected} else 1)

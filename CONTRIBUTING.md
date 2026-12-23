@@ -22,6 +22,7 @@ issue も pull request も受けます。
 ```
 lake exe cache get && lake build
 python3 .github/no_sorry.py
+python3 .github/same_definitions.py
 lake env lean AxiomCheck.lean > axioms.out 2>&1 && python3 .github/axioms.py axioms.out
 ```
 
@@ -58,6 +59,7 @@ No registration or payment is needed.
 ```
 lake exe cache get && lake build
 python3 .github/no_sorry.py
+python3 .github/same_definitions.py
 lake env lean AxiomCheck.lean > axioms.out 2>&1 && python3 .github/axioms.py axioms.out
 ```
 
